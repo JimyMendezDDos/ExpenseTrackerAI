@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control de Gastos | Quetzales</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://googleapis.com" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="animate-fade-down">
+            <h1>Control de Gastos</h1>
+            <p class="subtitle">Gestiona tus finanzas personales en Quetzales</p>
+        </header>
+
+        <!-- Tarjetas de Resumen -->
+        <section class="summary-cards">
+            <div class="card balance-card animate-pop" style="--delay: 0.1s;">
+                <span>Balance Total</span>
+                <h2 id="balance">Q0.00</h2>
+            </div>
+            <div class="card income-card animate-pop" style="--delay: 0.2s;">
+                <span>Ingresos</span>
+                <p id="money-plus" class="money plus">+Q0.00</p>
+            </div>
+            <div class="card expense-card animate-pop" style="--delay: 0.3s;">
+                <span>Gastos</span>
+                <p id="money-minus" class="money minus">-Q0.00</p>
+            </div>
+        </section>
+
+        <div class="main-grid">
+            <!-- Formulario de Nueva Transacción -->
+            <section class="form-section animate-slide-up" style="--delay: 0.35s;">
+                <h3>Nuevo Movimiento</h3>
+                <div id="transaction-form">
+                    <div class="form-control">
+                        <label for="text">Descripción</label>
+                        <input type="text" id="text" placeholder="Ej. Despensa, Quincena, Gasolina...">
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-control">
+                            <label for="type">Tipo</label>
+                            <select id="type">
+                                <option value="expense">Gasto (-)</option>
+                                <option value="income">Ingreso (+)</option>
+                            </select>
+                        </div>
+                        <div class="form-control">
+                            <label for="amount">Monto (Q)</label>
+                            <input type="number" id="amount" step="0.01" min="0.01" placeholder="0.00">
+                        </div>
+                    </div>
+
+                    <div class="form-control">
+                        <label for="category">Categoría</label>
+                        <select id="category">
+                            <option value="Alimentación">🍔 Alimentación</option>
+                            <option value="Transporte">🚗 Transporte</option>
+                            <option value="Vivienda">🏠 Vivienda y Servicios</option>
+                            <option value="Entretenimiento">🎬 Entretenimiento</option>
+                            <option value="Salud">⚕️ Salud</option>
+                            <option value="Salario">💼 Salario / Ingreso</option>
+                            <option value="Otros">📦 Otros</option>
+                        </select>
+                    </div>
+
+                    <button type="button" id="add-btn" class="btn">Agregar Movimiento</button>
+                </div>
+            </section>
+
+            <!-- Historial de Transacciones -->
+            <section class="history-section animate-slide-up" style="--delay: 0.45s;">
+                <div class="history-header">
+                    <h3>Historial</h3>
+                    <select id="filter-category" class="filter-select">
+                        <option value="all">Todas las categorías</option>
+                        <option value="Alimentación">Alimentación</option>
+                        <option value="Transporte">Transporte</option>
+                        <option value="Vivienda">Vivienda</option>
+                        <option value="Entretenimiento">Entretenimiento</option>
+                        <option value="Salud">Salud</option>
+                        <option value="Salario">Salario</option>
+                        <option value="Otros">Otros</option>
+                    </select>
+                </div>
+                <ul id="list" class="list"></ul>
+                <p id="empty-msg" class="empty-msg">No hay movimientos registrados todavía.</p>
+            </section>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
